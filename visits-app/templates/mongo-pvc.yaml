@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-mongo-data
+  namespace: visits
+spec:
+  resources:
+    requests:
+      storage: {{ .Values.mongo.storage }}
+  accessModes:
+    - ReadWriteOnce
